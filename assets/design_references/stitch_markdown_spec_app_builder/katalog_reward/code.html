@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack_reward" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-container-lowest': '#ffffff', 'on-tertiary': '#ffffff', 'on-primary-container': '#ccd7ff', 'on-primary-fixed-variant': '#003fa5', 'surface-container-high': '#dfe8ff', 'surface-container-low': '#f0f3ff', 'on-primary': '#ffffff', 'success': '#168A55', 'tertiary': '#1f4195', 'on-primary-fixed': '#001849', 'secondary': '#00696c', 'error-container': '#ffdad6', 'border': '#E6E9EF', 'info-container': '#EBF1FC', 'on-error': '#ffffff', 'primary-fixed-dim': '#b3c5ff', 'on-background': '#111c2d', 'tertiary-fixed': '#dbe1ff', 'error': '#D14343', 'on-tertiary-container': '#ced7ff', 'primary-fixed': '#dbe1ff', 'success-container': '#E7F6EE', 'warning-container': '#FEF4E6', 'surface-dim': '#d0daf2', 'secondary-container': '#80f1f5', 'surface-variant': '#d9e3fb', 'warning': '#D98A16', 'on-tertiary-fixed-variant': '#1f4195', 'on-error-container': '#93000a', 'on-secondary-fixed': '#002021', 'outline-variant': '#c3c6d5', 'text-primary': '#172033', 'on-surface': '#111c2d', 'inverse-surface': '#273143', 'surface-bright': '#f9f9ff', 'primary-container': '#2457c5', 'on-secondary': '#ffffff', 'tertiary-fixed-dim': '#b4c5ff', 'on-secondary-container': '#006e71', 'text-secondary': '#667085', 'surface': '#FFFFFF', 'on-secondary-fixed-variant': '#004f52', 'surface-container-highest': '#d9e3fb', 'outline': '#737685', 'surface-tint': '#2457c5', 'secondary-fixed-dim': '#65d7db', 'background': '#F7F8FA', 'secondary-fixed': '#83f4f8', 'surface-container': '#e8eeff', 'on-tertiary-fixed': '#00174b', 'inverse-primary': '#b3c5ff', 'primary': '#003fa4', 'on-surface-variant': '#434653', 'tertiary-container': '#3b5aae', 'inverse-on-surface': '#ecf0ff' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'gutter-mobile': '0.75rem', 'space-lg': '1.5rem', 'space-md': '1rem', 'space-xs': '0.25rem', 'space-xl': '2rem', 'margin': '1.25rem', 'gutter': '1rem', 'space-sm': '0.5rem', 'margin-mobile': '1rem' }, fontFamily: { 'body-sm': ['Inter'], 'body-md': ['Inter'], 'headline-sm': ['Inter'], 'headline-xl-mobile': ['Inter'], 'headline-lg': ['Inter'], 'label-sm': ['Inter'], 'label-lg': ['Inter'], 'headline-xl': ['Inter'], 'body-lg': ['Inter'], 'label-md': ['Inter'], 'headline-md': ['Inter'] }, fontSize: { 'body-sm': ['12px', { 'lineHeight': '16px', 'fontWeight': '400' }], 'body-md': ['14px', { 'lineHeight': '20px', 'fontWeight': '400' }], 'headline-sm': ['18px', { 'lineHeight': '24px', 'fontWeight': '600' }], 'headline-xl-mobile': ['26px', { 'lineHeight': '34px', 'letterSpacing': '-0.02em', 'fontWeight': '700' }], 'headline-lg': ['24px', { 'lineHeight': '32px', 'letterSpacing': '-0.015em', 'fontWeight': '700' }], 'label-sm': ['11px', { 'lineHeight': '14px', 'letterSpacing': '0.04em', 'fontWeight': '600' }], 'label-lg': ['14px', { 'lineHeight': '20px', 'letterSpacing': '0.01em', 'fontWeight': '600' }], 'headline-xl': ['32px', { 'lineHeight': '40px', 'letterSpacing': '-0.02em', 'fontWeight': '700' }], 'body-lg': ['16px', { 'lineHeight': '24px', 'fontWeight': '400' }], 'label-md': ['12px', { 'lineHeight': '16px', 'letterSpacing': '0.02em', 'fontWeight': '600' }], 'headline-md': ['20px', { 'lineHeight': '28px', 'letterSpacing': '-0.01em', 'fontWeight': '600' }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background text-on-surface font-body-md text-body-md flex flex-col min-h-screen selection:bg-surface-container-high"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(23,32,51,0.04)] pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Kembali" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low transition-colors -ml-1 flex-shrink-0" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><div class="flex flex-col min-w-0"><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Katalog Reward Poin</h1><span class="font-label-sm text-label-sm text-text-secondary truncate">Tukar Poin Kejujuran</span></div></div><div class="flex items-center flex-shrink-0"><div class="flex items-center gap-1.5 px-3 py-1.5 bg-secondary-container/30 border border-secondary/20 rounded-full"><span class="material-symbols-outlined text-secondary text-[18px]">stars</span><span class="font-label-md text-label-md text-secondary font-bold">340 Poin</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Content Area -->
+<div class="px-margin-mobile flex flex-col gap-space-lg pb-space-xl">
+<!-- 1. Top Banner Saldo Poin -->
+<section class="mt-space-md">
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-primary-container to-tertiary text-on-primary p-space-lg shadow-md">
+<!-- Background subtle decorative shapes -->
+<div class="absolute -right-8 -bottom-10 w-44 h-44 rounded-full bg-surface-container-lowest/10 blur-xl pointer-events-none"></div>
+<div class="absolute right-6 top-6 opacity-15 pointer-events-none">
+<span class="material-symbols-outlined text-[96px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div class="relative z-10 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/15 backdrop-blur-md text-on-primary font-label-sm text-label-sm tracking-wider uppercase">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+              Poin Kejujuran Mahasiswa
+            </span>
+<div class="flex items-center gap-1 text-on-primary/80 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+              Terverifikasi
+            </div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-primary/80">Saldo Aktif Anda</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="font-headline-xl-mobile text-headline-xl-mobile tracking-tight font-extrabold text-on-primary">180</span>
+<span class="font-headline-sm text-headline-sm text-on-primary-container font-semibold">Poin</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-primary/85 leading-relaxed">
+            Poin didapat otomatis setelah barang temuan diserahkan &amp; diverifikasi admin kampus. Terus tebarkan kebaikan di BSI Kaliabang!
+          </p>
+<div class="pt-space-xs">
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-surface-container-lowest/15 hover:bg-surface-container-lowest/25 active:scale-[0.98] transition-all text-on-primary font-label-md text-label-md backdrop-blur-sm" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<span>Riwayat Penukaran Hadiah</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold shadow-sm">
+                  2 Kupon Aktif
+                </span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Filter Kategori Hadiah (Horizontal Scrolling Chips) -->
+<section class="-mx-margin-mobile">
+<div class="flex items-center gap-2 overflow-x-auto px-margin-mobile py-1 scrollbar-none" id="reward-filter-container">
+<button class="reward-chip flex-shrink-0 px-4 py-2 rounded-full font-label-md text-label-md transition-all flex items-center gap-1.5 bg-primary-container text-on-primary shadow-sm" data-category="all" type="button">
+<span class="material-symbols-outlined text-[16px]">widgets</span>
+          Semua Hadiah
+        </button>
+<button class="reward-chip flex-shrink-0 px-4 py-2 rounded-full font-label-md text-label-md transition-all flex items-center gap-1.5 bg-surface text-text-secondary hover:bg-surface-container-low" data-category="merch" type="button">
+<span class="material-symbols-outlined text-[16px]">storefront</span>
+          Merchandise UBSI
+        </button>
+<button class="reward-chip flex-shrink-0 px-4 py-2 rounded-full font-label-md text-label-md transition-all flex items-center gap-1.5 bg-surface text-text-secondary hover:bg-surface-container-low" data-category="fnb" type="button">
+<span class="material-symbols-outlined text-[16px]">local_cafe</span>
+          Voucher Kantin &amp; Kopi
+        </button>
+<button class="reward-chip flex-shrink-0 px-4 py-2 rounded-full font-label-md text-label-md transition-all flex items-center gap-1.5 bg-surface text-text-secondary hover:bg-surface-container-low" data-category="gear" type="button">
+<span class="material-symbols-outlined text-[16px]">backpack</span>
+          Perlengkapan Kuliah
+        </button>
+<button class="reward-chip flex-shrink-0 px-4 py-2 rounded-full font-label-md text-label-md transition-all flex items-center gap-1.5 bg-surface text-text-secondary hover:bg-surface-container-low" data-category="donation" type="button">
+<span class="material-symbols-outlined text-[16px]">volunteer_activism</span>
+          Donasi Kemahasiswaan
+        </button>
+</div>
+</section>
+<!-- 3. Daftar Kartu Reward (Katalog Hadiah) -->
+<section class="flex flex-col gap-space-md" id="reward-catalog-list">
+<!-- Hadiah 1: Tumbler Custom BSI -->
+<article class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3 relative transition-all">
+<div class="flex gap-3.5">
+<div class="relative w-28 h-28 flex-shrink-0 rounded-xl overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Official sleek stainless steel matte black campus tumbler with minimalist white UBSI Kaliabang university insignia and laser-engraved typography, studio lighting, clear product photography on soft clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPOOQoRG6ILVH5ucMdqQL351WXvYnToFWRNuRWTrV3ggtXdIgWAcmQifiEECuVQXOr1CAKPUAHVRMbOq4ykdDKKjGGeLzOGTeJi1XP8kUMbdfPVtkHNfZc3_HKULCwqZdarTYafs6dkQ6wHY2t__LzC0z_T-NvF95SMHFuECQv2I2q5H7inORdFz8q5SYA9s-KLFVaEUSzZnLzwRAyePkpugzRodIGzxhOR6FjCqmr"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary-container/90 backdrop-blur-sm text-on-secondary-container font-label-sm text-label-sm font-semibold">
+              Merch
+            </span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-between">
+<div>
+<div class="flex items-center gap-1.5 mb-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-success font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                  Poin Cukup
+                </span>
+<span class="font-body-sm text-body-sm text-text-secondary truncate">Sisa 8 pcs</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary line-clamp-2 leading-snug">
+                Tumbler Custom BSI Kaliabang 500ml
+              </h2>
+</div>
+<div class="flex items-center gap-1 mt-1 text-secondary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-headline-sm text-headline-sm font-bold">80</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Poin</span>
+</div>
+</div>
+</div>
+<button class="w-full h-12 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">redeem</span>
+          Tukarkan Sekarang
+        </button>
+</article>
+<!-- Hadiah 2: Voucher Kantin BSI -->
+<article class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3 relative transition-all">
+<div class="flex gap-3.5">
+<div class="relative w-28 h-28 flex-shrink-0 rounded-xl overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Creative gift card and dining meal coupon ticket voucher mockup with modern university campus food court illustrations, warm aesthetic, high quality studio graphic photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1hF1CnENUMre8o9_nN_mJl_NV5a7Mj1JjmWAobUx5Ush9C9MSCz7lpuzKoqnDH1mhRBcvx8Z292OBvn-2vUU1R4eV2Cn40vK-cJPcEBhCggq-tfErbb6bT-kAaKdnznp31vJek1l3rYIfHjA14gC-kGDBfmdnAMK5n0947Yr-pDZp_qePbrwEm3XLhp2KQb1PLbqpJgkDc_59JR7H3hKOE9MyUNsf_NCzU03-E_tk"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary-container/90 backdrop-blur-sm text-on-secondary-container font-label-sm text-label-sm font-semibold">
+              F&amp;B
+            </span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-between">
+<div>
+<div class="flex items-center gap-1.5 mb-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-success font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                  Poin Cukup
+                </span>
+<span class="font-body-sm text-body-sm text-text-secondary truncate">Sisa 24 kupon</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary line-clamp-2 leading-snug">
+                Voucher Kantin BSI Senilai Rp25.000
+              </h2>
+</div>
+<div class="flex items-center gap-1 mt-1 text-secondary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-headline-sm text-headline-sm font-bold">50</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Poin</span>
+</div>
+</div>
+</div>
+<button class="w-full h-12 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">redeem</span>
+          Tukarkan Sekarang
+        </button>
+</article>
+<!-- Hadiah 3: Kaos Poloshirt Eksklusif FindIt UBSI -->
+<article class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3 relative transition-all">
+<div class="flex gap-3.5">
+<div class="relative w-28 h-28 flex-shrink-0 rounded-xl overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Premium navy blue collar polo shirt folded neatly with embroidered subtle university campus crest logo and FindIt chest badge, clean commercial product apparel photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHk_JqrfkS_c9G4vyipnFDEv8ULkmSPubzD6UShl1pdi6-piNin6QxoVrIQRaoXWeMq82DlLgE0DlFH8UkpZHl7fBtkq_fuMVM16mLjo78ngfHbPhMnmxiDpXk6pwrxo-2o8jqp3qmwwydNpXmdoJ3LtYUp37DWJQAAKFEAkzdCE_HNX4UJ6h6OyUpKajqKS1MPoYlv-QWkjWhyWC_VeY8AgVmsw2mueXCBnkzIhPr"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-warning-container text-warning font-label-sm text-label-sm font-semibold">
+              Hampir Habis
+            </span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-between">
+<div>
+<div class="flex items-center gap-1.5 mb-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-success font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                  Poin Cukup
+                </span>
+<span class="font-body-sm text-body-sm text-error font-semibold truncate">Tersisa 3 pcs!</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary line-clamp-2 leading-snug">
+                Kaos Poloshirt Eksklusif FindIt UBSI
+              </h2>
+</div>
+<div class="flex items-center gap-1 mt-1 text-secondary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-headline-sm text-headline-sm font-bold">150</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Poin</span>
+</div>
+</div>
+</div>
+<button class="w-full h-12 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">redeem</span>
+          Tukarkan Sekarang
+        </button>
+</article>
+<!-- Hadiah 4: Flashdisk Sandisk Dual OTG 64GB (Poin Kurang) -->
+<article class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3 relative transition-all opacity-95">
+<div class="flex gap-3.5">
+<div class="relative w-28 h-28 flex-shrink-0 rounded-xl overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover saturate-50" data-alt="High tech compact metal OTG flash drive dual USB-C and USB-A drive on sleek slate podium, subtle blue technological ambient reflection, crisp product render" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJesPMSLGK_aNHOGFwbCxvdcQ9l1YWtclohd23z8XP0-PfC5lPgmzu_0GSwxOPmqZBmi2ycgn1AOjVoaSxOWGo03qMPL0Fds_w7kAd_K5qaTUYsl1H2D9C-GUWRwo1IpxEAPX_qrygV0bFVOoCeLl5BKTYbQgNDZlMxtgjAKzuYXSBlKpif0TuxcHdLjWzGsu5Op2358WBWX-MHG_Yuk-DfcXcyWBSr3ciE0XKr3uB"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-semibold">
+              Gadget
+            </span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-between">
+<div>
+<div class="flex items-center gap-1.5 mb-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                  Butuh 40 Poin Lagi
+                </span>
+<span class="font-body-sm text-body-sm text-text-secondary truncate">Sisa 5 pcs</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary line-clamp-2 leading-snug">
+                Flashdisk Sandisk Dual OTG 64GB
+              </h2>
+</div>
+<!-- Progress Poin -->
+<div class="flex flex-col gap-1 mt-1">
+<div class="flex justify-between items-center font-label-sm text-label-sm">
+<span class="text-text-secondary">Terkumpul 180 / 220</span>
+<span class="font-bold text-primary">81%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 81%;"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full h-12 rounded-xl bg-surface-container-high text-outline font-label-lg text-label-lg flex items-center justify-center gap-2 cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+          Poin Belum Cukup
+        </button>
+</article>
+<!-- Hadiah 5: Gratis Cetak Tugas/Makalah 50 Lembar di Koperasi BSI -->
+<article class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3 relative transition-all">
+<div class="flex gap-3.5">
+<div class="relative w-28 h-28 flex-shrink-0 rounded-xl overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Stack of neat freshly printed academic paper documents, reports, and spiral bound assignment thesis on student wooden library desk, natural daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD18B9FZJQGGJZt7syHJe9CCFk6FCTfpETAgXTC4TxpkH8_L-c1xXaE3RkNuPpbfDNfLgtVcGG27fZhjc2pIbZMGGqOb_b3ebsqCN0kaeiFO8Odh9jAKrcl3v55AtD7GmpWDetHbdg7VIhzCbrNQlIQwhIKazx6KRBbNNcRUKJlQInfizoPi4RsQOpM5K0XMZHvvQoWCwgUxiQvxmIOK2z3Va8X0MKxxgy52vMFdhNt"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary-container/90 backdrop-blur-sm text-on-secondary-container font-label-sm text-label-sm font-semibold">
+              Koperasi
+            </span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-between">
+<div>
+<div class="flex items-center gap-1.5 mb-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-success font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                  Poin Cukup
+                </span>
+<span class="font-body-sm text-body-sm text-text-secondary truncate">Tersedia Banyak</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary line-clamp-2 leading-snug">
+                Gratis Cetak Tugas/Makalah 50 Lembar di Koperasi BSI
+              </h2>
+</div>
+<div class="flex items-center gap-1 mt-1 text-secondary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-headline-sm text-headline-sm font-bold">30</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Poin</span>
+</div>
+</div>
+</div>
+<button class="w-full h-12 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">redeem</span>
+          Tukarkan Sekarang
+        </button>
+</article>
+</section>
+<!-- 4. Informasi & Cara Klaim Fisik -->
+<section class="mt-space-xs">
+<div class="bg-info-container/80 rounded-2xl p-space-md flex gap-3.5 items-start">
+<div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[22px]">apartment</span>
+</div>
+<div class="flex flex-col gap-1 text-text-primary">
+<span class="font-headline-sm text-headline-sm font-semibold text-primary">
+            Panduan Pengambilan Hadiah Fisik
+          </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Tunjukkan <strong class="text-on-surface font-semibold">QR Code / Kode Penukaran</strong> ke <strong class="text-on-surface font-semibold">Ruang Kemahasiswaan Gedung A Lantai 1</strong> pada jam kerja operasional (<strong class="text-on-surface font-semibold">08.00 - 16.00 WIB</strong>) dengan membawa KTM aktif sebagai verifikasi identitas.
+          </p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+  // Simple interactive filter chip selection
+  document.querySelectorAll('#reward-filter-container .reward-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('#reward-filter-container .reward-chip').forEach(c => {
+        c.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        c.classList.add('bg-surface', 'text-text-secondary');
+      });
+      this.classList.remove('bg-surface', 'text-text-secondary');
+      this.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+    });
+  });
+</script></main></body></html>

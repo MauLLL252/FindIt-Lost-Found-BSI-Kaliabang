@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-surface-variant": "#434653", "warning-container": "#FEF4E6", "outline": "#737685", "on-primary-fixed": "#001849", "border": "#E6E9EF", "error-container": "#FDECEC", "success": "#168A55", "on-tertiary-fixed": "#00174b", "surface-dim": "#d0daf2", "on-secondary": "#ffffff", "on-primary-fixed-variant": "#003fa5", "success-container": "#E7F6EE", "tertiary": "#1f4195", "surface": "#FFFFFF", "surface-container-lowest": "#ffffff", "secondary": "#00696c", "surface-variant": "#d9e3fb", "primary-container": "#2457c5", "inverse-on-surface": "#ecf0ff", "tertiary-fixed-dim": "#b4c5ff", "on-secondary-container": "#006e71", "surface-bright": "#f9f9ff", "tertiary-container": "#3b5aae", "surface-container": "#e8eeff", "text-primary": "#172033", "warning": "#D98A16", "primary-fixed-dim": "#b3c5ff", "background": "#F7F8FA", "tertiary-fixed": "#dbe1ff", "primary-fixed": "#dbe1ff", "on-secondary-fixed": "#002021", "text-secondary": "#667085", "surface-container-highest": "#d9e3fb", "surface-tint": "#2457c5", "on-primary": "#ffffff", "surface-container-low": "#f0f3ff", "on-secondary-fixed-variant": "#004f52", "inverse-surface": "#273143", "on-tertiary-container": "#ced7ff", "on-surface": "#111c2d", "on-tertiary-fixed-variant": "#1f4195", "on-primary-container": "#ccd7ff", "on-background": "#111c2d", "secondary-fixed": "#83f4f8", "surface-container-high": "#dfe8ff", "inverse-primary": "#b3c5ff", "secondary-fixed-dim": "#65d7db", "on-error": "#ffffff", "primary": "#003fa4", "info-container": "#EBF1FC", "secondary-container": "#80f1f5", "on-error-container": "#93000a", "on-tertiary": "#ffffff", "outline-variant": "#c3c6d5", "error": "#D14343" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-mobile": "1rem", "gutter": "1rem", "space-sm": "0.5rem", "space-xl": "2rem", "space-md": "1rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin": "1.25rem", "gutter-mobile": "0.75rem" }, fontFamily: { "body-lg": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "headline-sm": ["Inter"], "label-lg": ["Inter"], "headline-xl-mobile": ["Inter"], "headline-xl": ["Inter"] }, fontSize: { "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }], "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "700" }], "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-xl-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-xl": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex flex-col min-w-0 pr-space-sm"><span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider truncate">Admin BAAK Kaliabang</span><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Kelola Katalog Dan Stok Reward</h1></div><div class="flex items-center gap-space-sm shrink-0"><button aria-label="Notifikasi Posko" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-colors relative"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="flex items-center gap-space-xs pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-background min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Segmented Sub-Header Tabs -->
+<div class="px-margin-mobile pt-3 pb-2">
+<div class="bg-surface-container-high p-1 rounded-xl flex items-center gap-1 shadow-sm">
+<button class="flex-1 py-2 rounded-lg bg-surface text-primary shadow-sm flex items-center justify-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span class="font-label-md text-label-md">Katalog &amp; Stok</span>
+</button>
+<button class="flex-1 py-2 rounded-lg text-text-secondary hover:text-on-surface flex items-center justify-center gap-1.5 transition-all relative" type="button">
+<span class="material-symbols-outlined text-[18px]">pending_actions</span>
+<span class="font-label-md text-label-md">Antrean Tukar</span>
+<span class="px-1.5 py-0.2 rounded-full bg-warning text-surface font-label-sm text-[10px] leading-tight">6</span>
+</button>
+</div>
+</div>
+<!-- Metric Banner 3 Columns -->
+<div class="px-margin-mobile mt-2">
+<div class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-success animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Loket BAAK Gedung A • Pak Suhendra</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">sync</span> Live
+        </span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="bg-surface-container-low p-2.5 rounded-xl flex flex-col">
+<div class="flex items-center gap-1 text-text-secondary mb-1">
+<span class="material-symbols-outlined text-[16px] text-primary">category</span>
+<span class="font-label-sm text-[11px] text-text-secondary truncate">Aktif</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">8</span>
+<span class="font-body-sm text-[11px] text-text-secondary">Pilihan Hadiah</span>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-xl flex flex-col">
+<div class="flex items-center gap-1 text-text-secondary mb-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">layers</span>
+<span class="font-label-sm text-[11px] text-text-secondary truncate">Fisik</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">142</span>
+<span class="font-body-sm text-[11px] text-text-secondary">Unit Tersedia</span>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-xl flex flex-col">
+<div class="flex items-center gap-1 text-text-secondary mb-1">
+<span class="material-symbols-outlined text-[16px] text-warning">stars</span>
+<span class="font-label-sm text-[11px] text-text-secondary truncate">Klaim</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">4.850</span>
+<span class="font-body-sm text-[11px] text-text-secondary">Poin Beredar</span>
+</div>
+</div>
+<!-- Quick Action: Tambah Hadiah -->
+<button class="w-full h-11 bg-primary text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.99] transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Tambah Hadiah Baru</span>
+</button>
+</div>
+</div>
+<!-- Search & Category Filters -->
+<div class="px-margin-mobile mt-4 flex flex-col gap-2.5">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-secondary text-[20px]">search</span>
+<input class="w-full h-11 pl-10 pr-10 bg-surface rounded-xl font-body-md text-body-md text-on-surface placeholder:text-text-secondary outline-none shadow-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Cari nama hadiah atau kode SKU..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-lg text-text-secondary hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Filter Chips Horizontal Scroll -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 -mx-margin-mobile px-margin-mobile">
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm" type="button">
+        Semua (8)
+      </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-text-secondary font-label-md text-label-md shadow-sm hover:text-on-surface" type="button">
+        Merchandise UBSI (4)
+      </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-text-secondary font-label-md text-label-md shadow-sm hover:text-on-surface" type="button">
+        Voucher Kantin (2)
+      </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-text-secondary font-label-md text-label-md shadow-sm hover:text-on-surface" type="button">
+        Kupon Koperasi (2)
+      </button>
+</div>
+</div>
+<!-- Daftar Manajemen Hadiah (Card List) -->
+<div class="px-margin-mobile mt-3 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Daftar Inventaris</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Diurutkan: Stok Terendah</span>
+</div>
+<!-- Item 1: Tumbler Custom BSI -->
+<div class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A sleek insulated 500ml navy blue and silver stainless steel tumbler with printed UBSI Kaliabang campus typography sitting neatly on a clean white desk, studio soft lighting, crisp professional product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8fTuZWyfVZS2OoNDTasWXxxTmKTGAuiSgtOwjgRk5sT5krcnGBVQXImSxKmes4tSuzgpgV4doaG6b7bX6ZAHwuLHZvqVzqykiak_dTLQ5ohKhDkOfcD7Wlm4MuY_e0uYvyN5U4QtXCCe69WLa2l_H4GI_c3ZZABj6EzCAY0MlBgJiJ15wWtXLvTbC8Mc7pvn2l1je-VJhVSO_k7FRwa5znHXN20sBa1zaymu1VqOc"/>
+<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-surface/90 backdrop-blur-sm font-label-sm text-[9px] text-text-primary font-semibold">SKU: TMB-01</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-headline-sm text-[15px] leading-tight text-on-surface font-semibold truncate">Tumbler BSI Stainless 500ml</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-warning font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-warning"></span> Stok Menipis
+            </span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">category</span>
+<span class="font-body-sm text-[12px] truncate">Merchandise UBSI</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">warehouse</span>
+<span class="font-body-sm text-[11px] truncate">Lemari BAAK Gd. A Lt. 1</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-border">
+<div class="flex items-center gap-1">
+<span class="px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold">
+                80 Poin
+              </span>
+</div>
+<div class="font-label-sm text-label-sm text-text-secondary">
+              Kapasitas: <span class="font-bold text-on-surface">15</span> / 50 Unit
+            </div>
+</div>
+</div>
+</div>
+<!-- Quick Edit & Progress Bar -->
+<div class="bg-surface-container-low rounded-xl p-2.5 flex flex-col gap-2">
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-warning h-full rounded-full" style="width: 30%"></div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-text-secondary">Update Cepat:</span>
+<div class="flex items-center bg-surface rounded-lg shadow-sm p-0.5">
+<button class="w-7 h-7 flex items-center justify-center rounded text-text-secondary hover:text-on-surface active:bg-surface-container" onclick="this.nextElementSibling.innerText = Math.max(0, parseInt(this.nextElementSibling.innerText) - 1)" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-8 text-center font-label-md text-label-md font-bold text-on-surface">15</span>
+<button class="w-7 h-7 flex items-center justify-center rounded text-text-secondary hover:text-on-surface active:bg-surface-container" onclick="this.previousElementSibling.innerText = parseInt(this.previousElementSibling.innerText) + 1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<button class="h-8 px-3 rounded-lg bg-info-container text-primary-container font-label-md text-label-md flex items-center gap-1 hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Edit Detail</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2: Voucher Makan Kantin BSI Rp25.000 -->
+<div class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="University campus cafeteria meal coupon card mockup with bright green accents, marked with Rp25.000 denomination and University BSI logo, placed on modern cafeteria wooden tabletop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvYCIe54HLufjZZGkN8MeOEbyfvqZPF1E6GEwPHmiK8PB0PqsIPMDW_kINMAbjrQK4HZU5t1LOUy5xZc4PYLDvM-TjpI5xexr09cPNX0BLYQ-JlhPuSTS6ZSY8odmtWReKGNLiAgF0-yrMFnzEqkdAxOMKNvvw6SjTBxPlnvwSrlyCwBO0TvdBibgf0U2uERCXmZUbi0L5IZ07RSQvK8IoUyGNZ_P2C1eT4WjKuXp8"/>
+<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-surface/90 backdrop-blur-sm font-label-sm text-[9px] text-text-primary font-semibold">SKU: VCR-KNT</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-headline-sm text-[15px] leading-tight text-on-surface font-semibold truncate">Voucher Kantin BSI Rp25.000</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-success font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span> Stok Aman
+            </span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">storefront</span>
+<span class="font-body-sm text-[12px] truncate">Voucher Tenant Kantin Gedung B</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="font-body-sm text-[11px] truncate">Laci Kasir BAAK Loket 2</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-border">
+<div class="flex items-center gap-1">
+<span class="px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold">
+                50 Poin
+              </span>
+</div>
+<div class="font-label-sm text-label-sm text-text-secondary">
+              Kapasitas: <span class="font-bold text-on-surface">42</span> / 100 Lembar
+            </div>
+</div>
+</div>
+</div>
+<!-- Quick Edit & Progress Bar -->
+<div class="bg-surface-container-low rounded-xl p-2.5 flex flex-col gap-2">
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-success h-full rounded-full" style="width: 42%"></div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-text-secondary">Update Cepat:</span>
+<div class="flex items-center bg-surface rounded-lg shadow-sm p-0.5">
+<button class="w-7 h-7 flex items-center justify-center rounded text-text-secondary hover:text-on-surface active:bg-surface-container" onclick="this.nextElementSibling.innerText = Math.max(0, parseInt(this.nextElementSibling.innerText) - 1)" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-8 text-center font-label-md text-label-md font-bold text-on-surface">42</span>
+<button class="w-7 h-7 flex items-center justify-center rounded text-text-secondary hover:text-on-surface active:bg-surface-container" onclick="this.previousElementSibling.innerText = parseInt(this.previousElementSibling.innerText) + 1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<button class="h-8 px-3 rounded-lg bg-info-container text-primary-container font-label-md text-label-md flex items-center gap-1 hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Edit Detail</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3: Polo Shirt Eksklusif FindIt UBSI -->
+<div class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A premium collared navy blue polo shirt with embroidered subtle FindIt UBSI Kaliabang shield on the chest, neatly folded with campus apparel tag, studio lighting on light grey textile surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkJJTIML9XVoVyxuKxjwpZaHjr8q83EaUqCPOFi_sWYMJ6CdfuY0Blv-OSATg_5KjM7DAf9Mr7NJwr16LqhFGE6-_kLgSJrRJnGiG0xJ70J5-raYgZRgSHp008WMwJcu_5r7XQS838P6rLre9SiwcmYjKY5ClqZPXrdDTjfOxDgrrw7ixqfjQteKzFnZf7vpwYwoqazjXmZT0pt-q36W0SQ5DIXif6B3EuOPBI2qcZ"/>
+<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-surface/90 backdrop-blur-sm font-label-sm text-[9px] text-text-primary font-semibold">SKU: POLO-XL</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-headline-sm text-[15px] leading-tight text-on-surface font-semibold truncate">Polo Shirt FindIt (L/XL)</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-warning font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-warning"></span> Stok Menipis
+            </span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">checkroom</span>
+<span class="font-body-sm text-[12px] truncate">Merchandise UBSI</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">warehouse</span>
+<span class="font-body-sm text-[11px] truncate">Gudang Arsip BAAK R. 104</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-border">
+<div class="flex items-center gap-1">
+<span class="px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold">
+                150 Poin
+              </span>
+</div>
+<div class="font-label-sm text-label-sm text-text-secondary">
+              Kapasitas: <span class="font-bold text-on-surface">8</span> / 30 Pcs
+            </div>
+</div>
+</div>
+</div>
+<!-- Quick Edit & Progress Bar -->
+<div class="bg-surface-container-low rounded-xl p-2.5 flex flex-col gap-2">
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-warning h-full rounded-full" style="width: 26%"></div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-text-secondary">Update Cepat:</span>
+<div class="flex items-center bg-surface rounded-lg shadow-sm p-0.5">
+<button class="w-7 h-7 flex items-center justify-center rounded text-text-secondary hover:text-on-surface active:bg-surface-container" onclick="this.nextElementSibling.innerText = Math.max(0, parseInt(this.nextElementSibling.innerText) - 1)" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-8 text-center font-label-md text-label-md font-bold text-on-surface">8</span>
+<button class="w-7 h-7 flex items-center justify-center rounded text-text-secondary hover:text-on-surface active:bg-surface-container" onclick="this.previousElementSibling.innerText = parseInt(this.previousElementSibling.innerText) + 1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<button class="h-8 px-3 rounded-lg bg-info-container text-primary-container font-label-md text-label-md flex items-center gap-1 hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Edit Detail</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 4: Sandisk OTG Dual Drive 32GB (Stok Kosong) -->
+<div class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3 opacity-95">
+<div class="flex items-start gap-3">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover grayscale" data-alt="A compact metallic SanDisk dual OTG flash drive sitting on top of an academic spiral notebook with university branding, high clarity tech accessory shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQQZsNFmqiODjhVFXTcmNS3EhIfPJcHgKsl-YhaarX_YCH5rcunG5fSzxCh5AhEbtqd2zA9WYxuZyAau4k3wCEYg6Cpfhu8BpI0CyMcwiF8sdYRa_KYTXQX8UdvugjHsJ804idO3HbYI-liL1qSEEQ7BeRzllRtmGINWOT325WpebcL41b3zy3CB412pQAsUyqKYsysKKcbYtzziqXOmvGH2_MXvY_l-iDee-ll7Qs"/>
+<div class="absolute inset-0 bg-inverse-surface/30 flex items-center justify-center">
+<span class="px-1.5 py-0.5 rounded bg-error text-on-error font-label-sm text-[9px] uppercase font-bold tracking-wide">Habis</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-headline-sm text-[15px] leading-tight text-on-surface font-semibold truncate">Sandisk OTG Dual Drive 32GB</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-error font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Stok Kosong
+            </span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">devices</span>
+<span class="font-body-sm text-[12px] truncate">Alat Perkuliahan</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">inventory</span>
+<span class="font-body-sm text-[11px] truncate">Brankas Elektronik BAAK</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-border">
+<div class="flex items-center gap-1">
+<span class="px-2 py-0.5 rounded-md bg-surface-container-highest text-text-secondary font-label-md text-label-md font-bold">
+                120 Poin
+              </span>
+</div>
+<div class="font-label-sm text-label-sm text-error font-semibold">
+              0 / 25 Unit
+            </div>
+</div>
+</div>
+</div>
+<!-- Action Card Restock -->
+<div class="bg-error-container/40 rounded-xl p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-error">notification_important</span>
+<span class="font-label-sm text-label-sm text-on-surface">Perlu Pengajuan Restok</span>
+</div>
+<button class="h-8 px-3 rounded-lg bg-surface text-error font-label-md text-label-md shadow-sm hover:bg-error-container transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add_box</span>
+<span>Input Stok Baru</span>
+</button>
+</div>
+</div>
+<!-- Item 5: Kupon Cetak Tugas Koperasi -->
+<div class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Student printing service voucher card stacked neatly next to student textbooks on study desk in campus library, clean educational aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbKKm_XIsn3TPRsT2J935Dzp0zQ_ftqhRX4jIVbTSOHlj9q9BR4yOaNSTCD6w0Ex3lwgU6y-QWant_jNMHBR3982zrNpv2dUr8_qFTleuGXdjpa7dv6HttosDwEmJX363WAjj2YQDCq6LgbS1t7r2yxqJW0qpdiwhofowDL5m0iIq7-eE79byJEwn-gIzd9AwApxfOwjbX4xeq9_RnuflTlxoox_gv70OScZT3nuTG"/>
+<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-surface/90 backdrop-blur-sm font-label-sm text-[9px] text-text-primary font-semibold">SKU: KPN-PRN</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-headline-sm text-[15px] leading-tight text-on-surface font-semibold truncate">Kupon Cetak 50 Lbr Koperasi</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-success font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span> Stok Aman
+            </span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">local_printshop</span>
+<span class="font-body-sm text-[12px] truncate">Kupon Koperasi Mahasiswa</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">folder</span>
+<span class="font-body-sm text-[11px] truncate">Loket BAAK Box Kupon A</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-border">
+<div class="flex items-center gap-1">
+<span class="px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold">
+                30 Poin
+              </span>
+</div>
+<div class="font-label-sm text-label-sm text-text-secondary">
+              Kapasitas: <span class="font-bold text-on-surface">65</span> / 150 Lembar
+            </div>
+</div>
+</div>
+</div>
+<!-- Quick Edit & Progress Bar -->
+<div class="bg-surface-container-low rounded-xl p-2.5 flex flex-col gap-2">
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-success h-full rounded-full" style="width: 43%"></div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-text-secondary">Update Cepat:</span>
+<div class="flex items-center bg-surface rounded-lg shadow-sm p-0.5">
+<button class="w-7 h-7 flex items-center justify-center rounded text-text-secondary hover:text-on-surface active:bg-surface-container" onclick="this.nextElementSibling.innerText = Math.max(0, parseInt(this.nextElementSibling.innerText) - 1)" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-8 text-center font-label-md text-label-md font-bold text-on-surface">65</span>
+<button class="w-7 h-7 flex items-center justify-center rounded text-text-secondary hover:text-on-surface active:bg-surface-container" onclick="this.previousElementSibling.innerText = parseInt(this.previousElementSibling.innerText) + 1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<button class="h-8 px-3 rounded-lg bg-info-container text-primary-container font-label-md text-label-md flex items-center gap-1 hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Edit Detail</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel Informasi Pengadaan & Sinkronisasi Loket -->
+<div class="px-margin-mobile mt-4">
+<div class="bg-gradient-to-br from-surface to-surface-container-low rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-info-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Alokasi Dana BAAK Semester Gasal 24/25</span>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">
+            Pengadaan reward integritas disetujui. Sisa anggaran reward saat ini: <span class="font-bold text-on-surface">Rp3.450.000</span>.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2 border-t border-border">
+<button class="flex-1 h-9 rounded-xl bg-surface text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container transition-colors flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px] text-success">table_view</span>
+<span>Unduh Excel</span>
+</button>
+<button class="flex-1 h-9 rounded-xl bg-surface text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container transition-colors flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px] text-error">picture_as_pdf</span>
+<span>Laporan PDF</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Subtle Footer Note -->
+<div class="px-margin-mobile mt-4 text-center">
+<p class="font-body-sm text-[11px] text-text-secondary">
+      Setiap perubahan jumlah stok fisik akan langsung tersinkronisasi ke katalog aplikasi mahasiswa secara real-time.
+    </p>
+</div>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-2px_10px_rgba(23,32,51,0.05)]" data-active-classes="[&amp;_.tab-pill]:bg-info-container [&amp;_.tab-icon]:text-primary-container [&amp;_.tab-label]:text-primary-container [&amp;_.tab-label]:font-bold"><div class="flex justify-around items-center h-20 px-space-xs max-w-lg mx-auto"><a class="flex flex-col items-center justify-center flex-1 h-full py-1 text-on-surface-variant hover:text-on-surface transition-colors group" data-path="dashboard-admin" href="#"><div class="tab-pill w-14 h-8 rounded-full flex items-center justify-center transition-all"><span class="material-symbols-outlined tab-icon text-[24px] text-text-secondary group-hover:text-on-surface">dashboard</span></div><span class="tab-label font-label-md text-label-md text-text-secondary mt-0.5">Dashboard</span></a><a class="flex flex-col items-center justify-center flex-1 h-full py-1 text-on-surface-variant hover:text-on-surface transition-colors group relative" data-path="verifikasi-laporan" href="#"><div class="tab-pill w-14 h-8 rounded-full flex items-center justify-center transition-all relative"><span class="material-symbols-outlined tab-icon text-[24px] text-text-secondary group-hover:text-on-surface">task_alt</span><span class="absolute -top-1 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-warning text-surface font-label-sm text-[10px] leading-tight flex items-center justify-center font-bold">8</span></div><span class="tab-label font-label-md text-label-md text-text-secondary mt-0.5">Verifikasi</span></a><a class="flex flex-col items-center justify-center flex-1 h-full py-1 text-on-surface-variant hover:text-on-surface transition-colors group relative" data-path="klaim-barang" href="#"><div class="tab-pill w-14 h-8 rounded-full flex items-center justify-center transition-all relative"><span class="material-symbols-outlined tab-icon text-[24px] text-text-secondary group-hover:text-on-surface">verified_user</span><span class="absolute -top-1 right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-error text-surface font-label-sm text-[10px] leading-tight flex items-center justify-center font-bold">4</span></div><span class="tab-label font-label-md text-label-md text-text-secondary mt-0.5">Klaim</span></a><a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full py-1 text-on-surface-variant hover:text-on-surface transition-colors group [&amp;_.tab-pill]:bg-info-container [&amp;_.tab-icon]:text-primary-container [&amp;_.tab-label]:text-primary-container [&amp;_.tab-label]:font-bold" data-path="kelola-katalog-dan-stok-reward" href="#"><div class="tab-pill w-14 h-8 rounded-full flex items-center justify-center transition-all"><span class="material-symbols-outlined tab-icon text-[24px] text-text-secondary group-hover:text-on-surface">card_giftcard</span></div><span class="tab-label font-label-md text-label-md text-text-secondary mt-0.5">Reward</span></a></div></nav></body></html>

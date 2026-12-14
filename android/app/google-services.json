@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "117334842653",
+    "project_id": "findit-4a126",
+    "storage_bucket": "findit-4a126.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:117334842653:android:ea5522a9b8b7ca94fed5f4",
+        "android_client_info": {
+          "package_name": "com.example.findit_bsi_kla"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDifTowUZLZ2ISVQRcZ7tECF5gr1maae1w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
