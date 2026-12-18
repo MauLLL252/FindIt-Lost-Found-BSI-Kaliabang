@@ -44,7 +44,7 @@
 ## Tampilan Aplikasi
 
 
-|            Beranda & Feed             |                       Riwayat Kasus                       |                     Katalog Hadiah                      |           Peringkat Kejujuran           |
+|            Beranda & Feed             |                       Jelajahi Lapporan                       |                     Aktivitas Klaim                      |           Profil           |
 | :-----------------------------------: | :-------------------------------------------------------: | :-----------------------------------------------------: | :-------------------------------------: |
 | ![Beranda](docs/screenshots/home.png) | ![Jelajahi Laporan](docs/screenshots/explore_reports.png) | ![Aktivitas Klaim](docs/screenshots/claim_activity.png) | ![Profil](docs/screenshots/profile.png) |
 
