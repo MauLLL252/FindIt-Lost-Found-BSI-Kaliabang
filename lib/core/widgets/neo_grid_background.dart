@@ -18,13 +18,21 @@ class NeoGridBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      painter: _GridPainter(
-        backgroundColor: backgroundColor,
-        gridColor: gridColor,
-        cellSize: cellSize,
-      ),
-      child: child,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return CustomPaint(
+          painter: _GridPainter(
+            backgroundColor: backgroundColor,
+            gridColor: gridColor,
+            cellSize: cellSize,
+          ),
+          child: SizedBox(
+            width: constraints.hasBoundedWidth ? constraints.maxWidth : null,
+            height: constraints.hasBoundedHeight ? constraints.maxHeight : null,
+            child: child,
+          ),
+        );
+      },
     );
   }
 }

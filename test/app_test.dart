@@ -6,7 +6,6 @@ import 'package:findit_bsi_kla/app/router.dart';
 import 'package:findit_bsi_kla/app/theme/app_theme.dart';
 import 'package:findit_bsi_kla/core/services/local_notification_service.dart';
 import 'package:findit_bsi_kla/core/utils/validators.dart';
-import 'package:findit_bsi_kla/features/admin/data/admin_repository.dart';
 import 'package:findit_bsi_kla/features/admin/domain/admin_stats_model.dart';
 import 'package:findit_bsi_kla/features/admin/presentation/admin_dashboard_screen.dart';
 import 'package:findit_bsi_kla/features/admin/presentation/admin_manage_reports_screen.dart';
@@ -939,13 +938,6 @@ void main() {
               adminActiveReportsProvider.overrideWith((ref) async => []),
               leaderboardListProvider.overrideWith((ref) async => []),
               adminRecentHandoversProvider.overrideWith((ref) async => []),
-              adminShiftNoteProvider.overrideWith(
-                (ref) async => ShiftNoteData(
-                  note: 'Shift pagi siap melayani.',
-                  shiftLabel: 'ADMIN BAAK SHIFT PAGI',
-                  updatedAt: DateTime(2026, 11, 30, 8, 0),
-                ),
-              ),
             ],
             child: MaterialApp(
               theme: AppTheme.lightTheme,
@@ -1006,13 +998,6 @@ void main() {
               adminActiveReportsProvider.overrideWith((ref) async => []),
               leaderboardListProvider.overrideWith((ref) async => []),
               adminRecentHandoversProvider.overrideWith((ref) async => []),
-              adminShiftNoteProvider.overrideWith(
-                (ref) async => ShiftNoteData(
-                  note: 'Catatan shift aktif.',
-                  shiftLabel: 'ADMIN BAAK SHIFT PAGI',
-                  updatedAt: DateTime(2026, 11, 30, 8, 0),
-                ),
-              ),
             ],
             child: Consumer(
               builder: (context, ref, _) {
@@ -1113,10 +1098,19 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('NAMA LENGKAP'), findsOneWidget);
-      expect(find.text('JURUSAN / PRODI'), findsOneWidget);
+      expect(find.text('DATA PETUGAS POSKO BAAK'), findsOneWidget);
+      expect(find.text('DATA CIVITAS'), findsNothing);
+      expect(find.text('NAMA PETUGAS'), findsOneWidget);
+      expect(find.text('Admin Posko BAAK • Kampus Kaliabang'), findsOneWidget);
+      expect(find.text('JURUSAN / PRODI'), findsNothing);
       expect(find.text('NIM'), findsNothing);
       expect(find.text('Nomor Induk Mahasiswa'), findsNothing);
+      expect(
+        find.text(
+          'Email terhubung dengan akun Petugas Posko BAAK dan tidak dapat diubah di sini.',
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets(

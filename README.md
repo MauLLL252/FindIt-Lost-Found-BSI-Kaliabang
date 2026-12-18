@@ -50,11 +50,10 @@
 
 ---
 
-## Dokumentasi Database
+## Dokumentasi Database & Flowchart
 
-Struktur lengkap tabel PostgreSQL, Diagram ERD, Storage Buckets, RLS, RPC, Trigger, dan urutan migrasi tersedia di:
-
-**[docs/DATABASE.md](docs/DATABASE.md)**
+- **Skema Database, ERD & Storage Buckets:** [docs/DATABASE.md](docs/DATABASE.md)
+- **Flowchart Alur User & Admin:** [docs/FLOWCHART.md](docs/FLOWCHART.md)
 
 ---
 

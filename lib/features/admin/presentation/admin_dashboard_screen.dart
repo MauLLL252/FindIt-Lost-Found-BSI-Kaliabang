@@ -12,7 +12,6 @@ import '../../leaderboard/presentation/leaderboard_providers.dart';
 import '../../reports/domain/report_model.dart';
 import '../../reports/presentation/widgets/report_network_image.dart';
 import '../../reports/presentation/widgets/share_report_sheet.dart';
-import '../data/admin_repository.dart';
 import '../domain/admin_stats_model.dart';
 import 'admin_providers.dart';
 import 'widgets/admin_pos_dialogs.dart';
@@ -82,76 +81,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     }
   }
 
-  void _showEditShiftNoteDialog(ShiftNoteData current) {
-    final noteCtrl = TextEditingController(text: current.note);
-    final labelCtrl = TextEditingController(text: current.shiftLabel);
-
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: AppColors.neoBorder, width: 2),
-        ),
-        title: const Text(
-          'Ubah Catatan Serah Terima Shift',
-          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: labelCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Nama Shift / Petugas',
-                hintText: 'Contoh: ADMIN BAAK SHIFT PAGI',
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: noteCtrl,
-              maxLines: 4,
-              decoration: const InputDecoration(
-                labelText: 'Catatan Operasional Shift',
-                hintText: 'Tulis info titipan atau pesan untuk petugas berikutnya...',
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal'),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              final text = noteCtrl.text.trim();
-              if (text.isEmpty) return;
-              Navigator.pop(ctx);
-              await ref.read(adminRepositoryProvider).saveShiftNote(
-                    existingId: current.id,
-                    note: text,
-                    shiftLabel: labelCtrl.text.trim().isEmpty
-                        ? 'ADMIN BAAK SHIFT POS'
-                        : labelCtrl.text.trim().toUpperCase(),
-                  );
-              ref.invalidate(adminShiftNoteProvider);
-              if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Catatan shift diperbarui.'),
-                    backgroundColor: AppColors.success,
-                  ),
-                );
-              }
-            },
-            child: const Text('Simpan Catatan'),
-          ),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final statsAsync = ref.watch(adminStatsProvider);
@@ -160,7 +89,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     final analyticsAsync = ref.watch(adminAnalyticsReportsProvider);
     final leaderboardAsync = ref.watch(leaderboardListProvider);
     final handoversAsync = ref.watch(adminRecentHandoversProvider);
-    final shiftNoteAsync = ref.watch(adminShiftNoteProvider);
 
     final stats = statsAsync.asData?.value ?? AdminStatsModel.empty();
     final pendingReports = pendingReportsAsync.asData?.value ?? [];
@@ -168,11 +96,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
     final allReports = analyticsAsync.asData?.value ?? [];
     final lbEntries = leaderboardAsync.asData?.value ?? [];
     final handovers = handoversAsync.asData?.value ?? [];
-    final shiftNote = shiftNoteAsync.asData?.value ??
-        const ShiftNoteData(
-          note:
-              'Pastikan setiap pengambil barang membawa KTM fisik asli atau membuka Aplikasi Mahasiswa BSI Aktif sebelum verifikasi handover.',
-        );
 
     final completedCount =
         allReports.where((r) => r.status == 'completed' || r.status == 'matched').length;
@@ -965,76 +888,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                             ),
                           );
                         }),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // 7. CATATAN SERAH TERIMA SHIFT (Yellow Neo-Brutalist Card)
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: AppColors.neoBox(
-                    color: AppColors.accentYellowLight,
-                    radius: 16,
-                    borderWidth: 2,
-                    shadowOffset: const Offset(3, 3),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Row(
-                        children: [
-                          Icon(
-                            Icons.edit_note_rounded,
-                            size: 20,
-                            color: AppColors.neoBorder,
-                          ),
-                          SizedBox(width: 6),
-                          Text(
-                            'Catatan Serah Terima Shift',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.textPrimary,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '"${shiftNote.note}"',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.textPrimary,
-                          height: 1.4,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            '— ${shiftNote.shiftLabel}',
-                            style: const TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () => _showEditShiftNoteDialog(shiftNote),
-                            child: const Text(
-                              'UBAH CATATAN',
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w900,
-                                color: AppColors.primary,
-                                decoration: TextDecoration.underline,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
                     ],
                   ),
                 ),

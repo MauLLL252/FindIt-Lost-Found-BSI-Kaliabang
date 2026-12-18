@@ -152,9 +152,11 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         );
       }
 
-      final resolvedJurusan = _selectedJurusan == 'Lainnya'
-          ? _customJurusanController.text.trim()
-          : _selectedJurusan;
+      final resolvedJurusan = isAdmin
+          ? null
+          : (_selectedJurusan == 'Lainnya'
+              ? _customJurusanController.text.trim()
+              : _selectedJurusan);
 
       await repo.updateProfile(
         userId: user.id,
@@ -234,9 +236,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   const SizedBox(height: 24),
 
                   // ── LABEL SECTION ────────────────────────────────
-                  const Text(
-                    'DATA CIVITAS',
-                    style: TextStyle(
+                  Text(
+                    isAdmin ? 'DATA PETUGAS POSKO BAAK' : 'DATA CIVITAS',
+                    style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 1.2,
@@ -248,8 +250,10 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   // Nama Lengkap
                   AppTextField(
                     controller: _nameController,
-                    label: 'Nama Lengkap',
-                    hint: 'Sesuai kartu tanda mahasiswa',
+                    label: isAdmin ? 'Nama Petugas' : 'Nama Lengkap',
+                    hint: isAdmin
+                        ? 'Nama petugas Posko BAAK'
+                        : 'Sesuai kartu tanda mahasiswa',
                     prefixIcon: const Icon(
                       Icons.person_outline_rounded,
                       size: 20,
@@ -260,8 +264,62 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   ),
                   const SizedBox(height: 14),
 
-                  // NIM — hanya untuk mahasiswa, bukan admin
-                  if (!isAdmin) ...[
+                  if (isAdmin) ...[
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: AppColors.neoBox(
+                        color: AppColors.surface,
+                        radius: 12,
+                        borderWidth: 2,
+                        shadowOffset: const Offset(2.5, 2.5),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: AppColors.neoBox(
+                              color: AppColors.primary,
+                              radius: 8,
+                              borderWidth: 1.5,
+                              shadowOffset: const Offset(1.5, 1.5),
+                            ),
+                            child: const Icon(
+                              Icons.admin_panel_settings_outlined,
+                              size: 18,
+                              color: Colors.white,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'PERAN & UNIT TUGAS',
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: 0.8,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                                SizedBox(height: 2),
+                                Text(
+                                  'Admin Posko BAAK • Kampus Kaliabang',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w900,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ] else ...[
+                    // NIM — hanya untuk mahasiswa, bukan admin
                     AppTextField(
                       controller: _nimController,
                       label: 'NIM',
@@ -276,33 +334,34 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                       validator: FormValidators.nim,
                     ),
                     const SizedBox(height: 14),
-                  ],
 
-                  // Jurusan dropdown
-                  _JurusanDropdown(
-                    value: _selectedJurusan,
-                    onChanged: (val) => setState(() => _selectedJurusan = val),
-                  ),
-
-                  if (_selectedJurusan == 'Lainnya') ...[
-                    const SizedBox(height: 12),
-                    AppTextField(
-                      controller: _customJurusanController,
-                      label: 'Nama Jurusan / Program Studi',
-                      hint: 'Contoh: Sains Data (S1)',
-                      prefixIcon: const Icon(
-                        Icons.school_outlined,
-                        size: 20,
-                        color: AppColors.textPrimary,
-                      ),
-                      validator: (v) {
-                        if (_selectedJurusan == 'Lainnya') {
-                          return FormValidators.requiredField(
-                              v, 'Nama jurusan');
-                        }
-                        return null;
-                      },
+                    // Jurusan dropdown — hanya untuk mahasiswa, bukan admin
+                    _JurusanDropdown(
+                      value: _selectedJurusan,
+                      onChanged: (val) =>
+                          setState(() => _selectedJurusan = val),
                     ),
+
+                    if (_selectedJurusan == 'Lainnya') ...[
+                      const SizedBox(height: 12),
+                      AppTextField(
+                        controller: _customJurusanController,
+                        label: 'Nama Jurusan / Program Studi',
+                        hint: 'Contoh: Sains Data (S1)',
+                        prefixIcon: const Icon(
+                          Icons.school_outlined,
+                          size: 20,
+                          color: AppColors.textPrimary,
+                        ),
+                        validator: (v) {
+                          if (_selectedJurusan == 'Lainnya') {
+                            return FormValidators.requiredField(
+                                v, 'Nama jurusan');
+                          }
+                          return null;
+                        },
+                      ),
+                    ],
                   ],
 
                   const SizedBox(height: 14),
@@ -312,25 +371,28 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 10),
                     decoration: AppColors.neoBox(
-                      color: AppColors.accentYellow.withValues(alpha: 0.25),
+                      color: AppColors.accentYellowLight,
                       radius: 10,
                       borderWidth: 1.5,
                       shadowOffset: Offset.zero,
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.info_outline_rounded,
                           size: 16,
-                          color: AppColors.textSecondary,
+                          color: AppColors.neoBorder,
                         ),
-                        SizedBox(width: 8),
+                        const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Email terhubung dengan akun SIAKAD dan tidak dapat diubah di sini.',
-                            style: TextStyle(
+                            isAdmin
+                                ? 'Email terhubung dengan akun Petugas Posko BAAK dan tidak dapat diubah di sini.'
+                                : 'Email terdaftar sebagai identitas akun FindIt dan tidak dapat diubah di sini.',
+                            style: const TextStyle(
                               fontSize: 12,
-                              color: AppColors.textSecondary,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.neoBorder,
                             ),
                           ),
                         ),

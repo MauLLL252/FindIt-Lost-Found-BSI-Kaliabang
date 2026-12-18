@@ -29,20 +29,6 @@ class HandoverLogItem {
   });
 }
 
-class ShiftNoteData {
-  final String? id;
-  final String note;
-  final String shiftLabel;
-  final DateTime? updatedAt;
-
-  const ShiftNoteData({
-    this.id,
-    required this.note,
-    this.shiftLabel = 'ADMIN BAAK SHIFT POS',
-    this.updatedAt,
-  });
-}
-
 class AdminRepository {
   final SupabaseClient _client;
 
@@ -1490,90 +1476,5 @@ class AdminRepository {
     } catch (_) {}
 
     return (claim: null, report: null);
-  }
-
-  /// Membaca catatan serah terima shift terbaru
-  Future<ShiftNoteData> fetchLatestShiftNote() async {
-    try {
-      final row = await _client
-          .from('admin_shift_notes')
-          .select()
-          .order('updated_at', ascending: false)
-          .limit(1)
-          .maybeSingle()
-          .timeout(const Duration(seconds: 6));
-
-      if (row != null) {
-        return ShiftNoteData(
-          id: row['id'] as String?,
-          note: row['note'] as String? ?? '',
-          shiftLabel: row['shift_label'] as String? ?? 'ADMIN BAAK SHIFT POS',
-          updatedAt: DateTime.tryParse(row['updated_at']?.toString() ?? ''),
-        );
-      }
-    } catch (_) {}
-
-    return const ShiftNoteData(
-      note:
-          'Pastikan setiap pengambil barang membawa KTM fisik asli atau membuka Aplikasi Mahasiswa BSI Aktif sebelum verifikasi handover.',
-      shiftLabel: 'ADMIN BAAK SHIFT POS',
-    );
-  }
-
-  /// Menyimpan catatan serah terima shift petugas
-  Future<ShiftNoteData> saveShiftNote({
-    String? existingId,
-    required String note,
-    required String shiftLabel,
-  }) async {
-    final adminUser = _client.auth.currentUser;
-    final nowIso = DateTime.now().toUtc().toIso8601String();
-    try {
-      if (existingId != null) {
-        final updated = await _client
-            .from('admin_shift_notes')
-            .update({
-              'note': note.trim(),
-              'shift_label': shiftLabel.trim(),
-              'updated_by': adminUser?.id,
-              'updated_at': nowIso,
-            })
-            .eq('id', existingId)
-            .select()
-            .single();
-        return ShiftNoteData(
-          id: updated['id'] as String?,
-          note: updated['note'] as String? ?? note.trim(),
-          shiftLabel: updated['shift_label'] as String? ?? shiftLabel.trim(),
-          updatedAt: DateTime.tryParse(updated['updated_at']?.toString() ?? ''),
-        );
-      } else {
-        final inserted = await _client
-            .from('admin_shift_notes')
-            .insert({
-              'note': note.trim(),
-              'shift_label': shiftLabel.trim(),
-              'updated_by': adminUser?.id,
-              'updated_at': nowIso,
-            })
-            .select()
-            .single();
-        return ShiftNoteData(
-          id: inserted['id'] as String?,
-          note: inserted['note'] as String? ?? note.trim(),
-          shiftLabel: inserted['shift_label'] as String? ?? shiftLabel.trim(),
-          updatedAt:
-              DateTime.tryParse(inserted['updated_at']?.toString() ?? ''),
-        );
-      }
-    } catch (_) {
-      // Tetap kembalikan nilai baru jika tabel SQL belum diterapkan agar UI responsif
-      return ShiftNoteData(
-        id: existingId,
-        note: note.trim(),
-        shiftLabel: shiftLabel.trim(),
-        updatedAt: DateTime.now(),
-      );
-    }
   }
 }

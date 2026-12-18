@@ -47,6 +47,7 @@ app.*.map.json
 # Secrets, Environment & Signing Keys (Jangan pernah push ke GitHub)
 .env
 .env.*
+android/app/google-services.json
 *firebase-adminsdk*.json
 *service-account*.json
 android/key.properties

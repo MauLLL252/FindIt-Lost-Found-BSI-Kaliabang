@@ -118,10 +118,3 @@ final adminRecentHandoversProvider =
   final repo = ref.watch(adminRepositoryProvider);
   return repo.fetchRecentHandovers();
 });
-
-/// Catatan serah terima shift petugas BAAK
-final adminShiftNoteProvider =
-    FutureProvider.autoDispose<ShiftNoteData>((ref) async {
-  final repo = ref.watch(adminRepositoryProvider);
-  return repo.fetchLatestShiftNote();
-});

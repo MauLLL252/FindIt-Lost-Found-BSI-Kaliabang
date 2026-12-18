@@ -6,6 +6,8 @@ Database **FindIt - BSI Kaliabang** menggunakan **PostgreSQL (Supabase)** dengan
 
 ## 1. Entity Relationship Diagram (ERD)
 
+![ERD Database FindIt - BSI Kaliabang](images/erd_findit.jpg)
+
 ```mermaid
 erDiagram
     profiles ||--o{ reports : "membuat"
@@ -21,12 +23,56 @@ erDiagram
     rewards ||--o{ reward_redemptions : "hadiah"
     profiles ||--o{ notifications : "menerima"
     profiles ||--o{ user_push_tokens : "token FCM"
-    profiles ||--o{ admin_shift_notes : "catatan shift"
 ```
 
 ---
 
-## 2. Daftar Tabel (`public`)
+## 2. Penjelasan Lengkap Relasi Antar Tabel
+
+### A. Autentikasi, Profil & Laporan (`profiles`, `categories`, `reports`)
+1. **`profiles` (1) ──▶ (N) `reports`** (`reports.user_id → profiles.id`)
+   - Satu civitas/mahasiswa dapat membuat banyak laporan kehilangan (`lost`) maupun titipan temuan (`found`).
+2. **`categories` (1) ──▶ (N) `reports`** (`reports.category_id → categories.id`)
+   - Setiap laporan dikelompokkan ke satu kategori barang (Elektronik, Dokumen & Kartu, Kunci, Lainnya, dll.).
+3. **`reports` (1) ──▶ (0..1) `reports`** *(Self-Relation: `reports.linked_report_id → reports.id`)*
+   - Menghubungkan laporan kehilangan dengan laporan temuan yang cocok (*matched*) oleh Admin Pos BAAK.
+4. **`reports` (1) ──▶ (N) `report_images`** (`report_images.report_id → reports.id`)
+   - Satu laporan dapat memiliki beberapa foto barang; satu di antaranya ditandai `is_primary = true`.
+5. **`reports` (1) ──▶ (N) `report_updates`** (`report_updates.report_id → reports.id`)
+   - Menyimpan seluruh riwayat perubahan status laporan (`pending` → `active` → `matched` → `completed` / `rejected` / `closed`).
+   - Kolom `report_updates.changed_by → profiles.id` mencatat siapa (Admin atau penemu) yang mengubah status.
+
+### B. Klaim & Serah Terima (`claims`, `handover_records`)
+1. **`reports` (1) ──▶ (N) `claims`** (`claims.report_id → reports.id`)
+   - Satu laporan temuan dapat menerima pengajuan klaim dari satu atau beberapa mahasiswa yang merasa sebagai pemilik.
+2. **`profiles` (1) ──▶ (N) `claims`** (`claims.claimant_id → profiles.id`, `claims.reviewed_by → profiles.id`)
+   - Mencatat mahasiswa pengaju klaim (`claimant_id`) dan Admin Pos BAAK yang memverifikasi (`reviewed_by`).
+   - Terdapat constraint `unique (report_id, claimant_id)` agar satu user tidak bisa mengirim klaim ganda untuk barang yang sama.
+3. **`reports` (1) ──▶ (N) `handover_records`** & **`claims` (1) ──▶ (0..1) `handover_records`**
+   - Setiap serah terima barang resmi di Pos BAAK dicatat di `handover_records`, yang merujuk ke:
+     - `report_id → reports.id`
+     - `claim_id → claims.id` (unik `1:1` untuk klaim yang disetujui)
+     - `finder_id → profiles.id` (penemu barang)
+     - `owner_id → profiles.id` (pemilik sah barang)
+     - `admin_id → profiles.id` (petugas BAAK yang menyerahkan)
+
+### C. Gamifikasi Poin & Hadiah (`user_points`, `point_transactions`, `rewards`, `reward_redemptions`)
+1. **`profiles` (1) ──▶ (1) `user_points`** (`user_points.user_id → profiles.id`)
+   - Setiap mahasiswa memiliki tepat satu catatan saldo poin (`balance`) dan akumulasi poin kejujuran (`lifetime_earned`) untuk papan peringkat (*leaderboard*).
+2. **`profiles` (1) ──▶ (N) `point_transactions`** (`point_transactions.user_id → profiles.id`)
+   - Mencatat setiap mutasi poin masuk (`+10`, `+20`) maupun keluar saat penukaran hadiah.
+3. **`profiles` (1) ──▶ (N) `reward_redemptions`** & **`rewards` (1) ──▶ (N) `reward_redemptions`**
+   - Mahasiswa (`user_id`) menukarkan poin dengan item katalog (`reward_id`), menghasilkan kupon unik (`voucher_code`) yang statusnya divalidasi oleh Admin saat pengambilan cinderamata.
+
+### D. Notifikasi & Push HP (`notifications`, `user_push_tokens`)
+1. **`profiles` (1) ──▶ (N) `notifications`** (`notifications.user_id → profiles.id`)
+   - Menyimpan notifikasi in-app milik user. Jika terkait laporan, kolom `related_report_id → reports.id` mengarah ke detail laporan tersebut.
+2. **`profiles` (1) ──▶ (N) `user_push_tokens`** (`user_push_tokens.user_id → profiles.id`)
+   - Menyimpan token FCM perangkat aktif user agar Edge Function `send-push-notification` dapat mengirim pop-up notifikasi ke HP saat aplikasi ditutup.
+
+---
+
+## 3. Daftar Tabel (`public`)
 
 | No | Tabel | Deskripsi |
 |---|---|---|
@@ -43,21 +89,20 @@ erDiagram
 | 11 | `reward_redemptions` | Kupon penukaran hadiah mahasiswa (`voucher_code`, `status`, `points_spent`). |
 | 12 | `notifications` | Notifikasi in-app user (`title`, `body`, `type`, `related_report_id`, `is_read`). |
 | 13 | `user_push_tokens` | Token FCM perangkat aktif per user untuk push notification saat aplikasi ditutup. |
-| 14 | `admin_shift_notes` | Catatan serah terima shift antar petugas Admin Pos BAAK. |
 
 ---
 
-## 3. Storage Buckets
+## 4. Storage Buckets & Keterkaitannya dengan Tabel
 
-| Bucket | Akses | Kegunaan |
-|---|---|---|
-| `report-images` | Publik (Read) | Foto barang pada laporan kehilangan maupun temuan. |
-| `claim-proofs` | Privat (Signed URL) | Foto bukti kepemilikan saat mahasiswa mengajukan klaim. |
-| `reward-images` | Publik (Read) | Foto cinderamata pada katalog hadiah kampus. |
+| Bucket | Akses | Terhubung ke Tabel / Kolom | Kegunaan |
+|---|---|---|---|
+| `report-images` | Publik (`public = true`) | `report_images.storage_path` | Menyimpan foto barang hilang/temuan serta foto profil (`avatar_url`) yang diunggah civitas. |
+| `claim-proofs` | Privat (`public = false`) | `claims.proof_storage_path` | Menyimpan foto bukti kepemilikan saat pengajuan klaim. Hanya dapat diakses oleh pengaju & Admin melalui **Signed URL**. |
+| `reward-images` | Publik (`public = true`) | `rewards.image_url` | Menyimpan foto produk cinderamata/hadiah kampus untuk katalog user dan manajemen stok admin. |
 
 ---
 
-## 4. Otomatisasi, RPC, Realtime & Push Notification
+## 5. Otomatisasi, RPC, Realtime & Push Notification
 
 - **Row Level Security (RLS):** Seluruh tabel dilindungi RLS sehingga mahasiswa hanya dapat mengubah data miliknya sendiri, sedangkan petugas dengan `public.is_admin()` memiliki akses verifikasi & pengelolaan Pos BAAK.
 - **Trigger Notifikasi (`trg_notify_user_on_report_status_change`):** Setiap perubahan `status` pada `public.reports` (`active`, `matched`, `completed`, `rejected`, `closed`) otomatis memasukkan baris ke `public.notifications`.
@@ -71,7 +116,7 @@ erDiagram
 
 ---
 
-## 5. Urutan Menjalankan Migrasi SQL
+## 6. Urutan Menjalankan Migrasi SQL
 
 Jalankan file migrasi di **Supabase SQL Editor** secara berurutan dari folder `supabase/migrations/`:
 
