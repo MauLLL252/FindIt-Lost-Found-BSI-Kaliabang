@@ -19,7 +19,11 @@ class LeaderboardScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Peringkat Kejujuran Civitas'),
+        title: const FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text('Peringkat Kejujuran Civitas'),
+        ),
         actions: [
           IconButton(
             tooltip: 'Segarkan',
@@ -56,8 +60,27 @@ class LeaderboardScreen extends ConsumerWidget {
                   );
                 }
 
-                final top3 = entries.take(3).toList();
-                final others = entries.skip(3).toList();
+                final sortedEntries = [...entries]
+                  ..sort((a, b) {
+                    final cmpReturned = b.returnedCount.compareTo(a.returnedCount);
+                    if (cmpReturned != 0) return cmpReturned;
+                    return b.points.compareTo(a.points);
+                  });
+                final top10 = [
+                  for (int i = 0; i < sortedEntries.length && i < 10; i++)
+                    LeaderboardEntryModel(
+                      rank: i + 1,
+                      userId: sortedEntries[i].userId,
+                      fullName: sortedEntries[i].fullName,
+                      nim: sortedEntries[i].nim,
+                      avatarUrl: sortedEntries[i].avatarUrl,
+                      returnedCount: sortedEntries[i].returnedCount,
+                      points: sortedEntries[i].points,
+                    ),
+                ];
+
+                final top3 = top10.take(3).toList();
+                final others = top10.skip(3).toList();
 
                 return ListView(
                   padding: const EdgeInsets.all(16),
@@ -190,7 +213,7 @@ class LeaderboardScreen extends ConsumerWidget {
                               shadowOffset: const Offset(1.5, 1.5),
                             ),
                             child: Text(
-                              '4 - ${entries.length}',
+                              '4 - ${top10.length}',
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w900,
@@ -238,31 +261,15 @@ class LeaderboardScreen extends ConsumerWidget {
                                   ),
                                 ),
                                 const SizedBox(width: 10),
-                                Container(
-                                  width: 36,
-                                  height: 36,
-                                  decoration: BoxDecoration(
-                                    color: entry.rank % 2 == 0
-                                        ? AppColors.infoContainer
-                                        : AppColors.secondaryContainer,
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: AppColors.neoBorder,
-                                      width: 1.6,
-                                    ),
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      entry.fullName.isNotEmpty
-                                          ? entry.fullName[0].toUpperCase()
-                                          : 'M',
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w900,
-                                        color: AppColors.neoBorder,
-                                        fontSize: 14,
-                                      ),
-                                    ),
-                                  ),
+                                _UserAvatarCircle(
+                                  avatarUrl: entry.avatarUrl,
+                                  fullName: entry.fullName,
+                                  size: 36,
+                                  backgroundColor: entry.rank % 2 == 0
+                                      ? AppColors.infoContainer
+                                      : AppColors.secondaryContainer,
+                                  fontSize: 14,
+                                  borderWidth: 1.6,
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
@@ -395,26 +402,13 @@ class _PodiumCol extends StatelessWidget {
         Stack(
           clipBehavior: Clip.none,
           children: [
-            Container(
-              width: isFirst ? 60 : 48,
-              height: isFirst ? 60 : 48,
-              decoration: BoxDecoration(
-                color: avatarBg,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.neoBorder, width: 2),
-              ),
-              child: Center(
-                child: Text(
-                  entry.fullName.isNotEmpty
-                      ? entry.fullName[0].toUpperCase()
-                      : 'M',
-                  style: TextStyle(
-                    fontSize: isFirst ? 22 : 17,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.neoBorder,
-                  ),
-                ),
-              ),
+            _UserAvatarCircle(
+              avatarUrl: entry.avatarUrl,
+              fullName: entry.fullName,
+              size: isFirst ? 60 : 48,
+              backgroundColor: avatarBg,
+              fontSize: isFirst ? 22 : 17,
+              borderWidth: 2,
             ),
             Positioned(
               bottom: -2,
@@ -494,6 +488,66 @@ class _PodiumCol extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _UserAvatarCircle extends StatelessWidget {
+  final String? avatarUrl;
+  final String fullName;
+  final double size;
+  final Color backgroundColor;
+  final double fontSize;
+  final double borderWidth;
+
+  const _UserAvatarCircle({
+    required this.avatarUrl,
+    required this.fullName,
+    required this.size,
+    required this.backgroundColor,
+    required this.fontSize,
+    this.borderWidth = 1.8,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final initial =
+        fullName.isNotEmpty ? fullName[0].toUpperCase() : 'M';
+
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.neoBorder, width: borderWidth),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: (avatarUrl != null && avatarUrl!.isNotEmpty)
+          ? Image.network(
+              avatarUrl!,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => Center(
+                child: Text(
+                  initial,
+                  style: TextStyle(
+                    fontSize: fontSize,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.neoBorder,
+                  ),
+                ),
+              ),
+            )
+          : Center(
+              child: Text(
+                initial,
+                style: TextStyle(
+                  fontSize: fontSize,
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.neoBorder,
+                ),
+              ),
+            ),
     );
   }
 }

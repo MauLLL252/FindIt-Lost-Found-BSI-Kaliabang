@@ -8,7 +8,7 @@ class LeaderboardRepository {
   LeaderboardRepository({SupabaseClient? client})
       : _client = client ?? Supabase.instance.client;
 
-  /// Mengambil daftar peringkat kejujuran mahasiswa berdasarkan poin & pengembalian barang
+  /// Mengambil daftar Top 10 peringkat kejujuran mahasiswa berdasarkan barang temuan terbanyak & poin
   Future<List<LeaderboardEntryModel>> fetchLeaderboard() async {
     try {
       // 1. Coba panggil RPC aman SECURITY DEFINER jika tersedia (menembus batasan RLS user_points)
@@ -17,17 +17,29 @@ class LeaderboardRepository {
             .rpc('get_honesty_leaderboard')
             .timeout(const Duration(seconds: 8));
         if (rpcRes is List && rpcRes.isNotEmpty) {
-          final List<LeaderboardEntryModel> entries = [];
-          int rank = 1;
-          for (final item in rpcRes) {
-            entries.add(
-              LeaderboardEntryModel.fromJson(
-                item as Map<String, dynamic>,
-                rank++,
+          final parsed = rpcRes
+              .map((item) =>
+                  LeaderboardEntryModel.fromJson(item as Map<String, dynamic>, 0))
+              .toList()
+            ..sort((a, b) {
+              final cmpReturned = b.returnedCount.compareTo(a.returnedCount);
+              if (cmpReturned != 0) return cmpReturned;
+              return b.points.compareTo(a.points);
+            });
+
+          final top10 = parsed.take(10).toList();
+          return [
+            for (int i = 0; i < top10.length; i++)
+              LeaderboardEntryModel(
+                rank: i + 1,
+                userId: top10[i].userId,
+                fullName: top10[i].fullName,
+                nim: top10[i].nim,
+                avatarUrl: top10[i].avatarUrl,
+                returnedCount: top10[i].returnedCount,
+                points: top10[i].points,
               ),
-            );
-          }
-          return entries;
+          ];
         }
       } catch (_) {
         // Lanjut ke agregasi PostgREST jika RPC belum dipasang
@@ -109,13 +121,13 @@ class LeaderboardRepository {
 
       final sorted = agg.values.toList()
         ..sort((a, b) {
-          final cmp = b.estimatedPoints.compareTo(a.estimatedPoints);
-          if (cmp != 0) return cmp;
-          return b.returnedCount.compareTo(a.returnedCount);
+          final cmpReturned = b.returnedCount.compareTo(a.returnedCount);
+          if (cmpReturned != 0) return cmpReturned;
+          return b.estimatedPoints.compareTo(a.estimatedPoints);
         });
 
       final List<LeaderboardEntryModel> entries = [];
-      for (int i = 0; i < sorted.length && i < 20; i++) {
+      for (int i = 0; i < sorted.length && i < 10; i++) {
         final u = sorted[i];
         entries.add(
           LeaderboardEntryModel(

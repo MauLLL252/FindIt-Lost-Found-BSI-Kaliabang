@@ -14,16 +14,36 @@ class ClaimDetailScreen extends ConsumerWidget {
 
   const ClaimDetailScreen({super.key, required this.claimId});
 
+  void _goBack(BuildContext context) {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/my-reports');
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final claimAsync = ref.watch(claimDetailProvider(claimId));
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: const Text('Detail Status Klaim'),
-      ),
-      body: claimAsync.when(
+    return PopScope(
+      canPop: context.canPop(),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          context.go('/my-reports');
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_rounded),
+            tooltip: 'Kembali',
+            onPressed: () => _goBack(context),
+          ),
+          title: const Text('Detail Status Klaim'),
+        ),
+        body: claimAsync.when(
         loading: () => const LoadingView(message: 'Memuat data klaim...'),
         error: (e, _) => ErrorView(
           message: 'Gagal memuat status klaim: $e',
@@ -441,13 +461,14 @@ class ClaimDetailScreen extends ConsumerWidget {
                   AppButton(
                     label: 'Kembali',
                     variant: AppButtonVariant.secondary,
-                    onPressed: () => context.pop(),
+                    onPressed: () => _goBack(context),
                   ),
                 ],
               ),
             ),
           );
         },
+      ),
       ),
     );
   }

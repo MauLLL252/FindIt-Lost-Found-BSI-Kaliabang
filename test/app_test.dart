@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:findit_bsi_kla/app/router.dart';
 import 'package:findit_bsi_kla/app/theme/app_theme.dart';
@@ -17,6 +18,7 @@ import 'package:findit_bsi_kla/features/auth/domain/user_profile.dart';
 import 'package:findit_bsi_kla/features/auth/presentation/auth_providers.dart';
 import 'package:findit_bsi_kla/features/auth/presentation/login_screen.dart';
 import 'package:findit_bsi_kla/features/claims/domain/claim_model.dart';
+import 'package:findit_bsi_kla/features/claims/presentation/claim_detail_screen.dart';
 import 'package:findit_bsi_kla/features/claims/presentation/claim_providers.dart';
 import 'package:findit_bsi_kla/features/home/presentation/widgets/home_leaderboard_card.dart';
 import 'package:findit_bsi_kla/features/leaderboard/domain/leaderboard_entry_model.dart';
@@ -1273,11 +1275,29 @@ void main() {
         ),
       );
 
+      final mockPendingClaim = ClaimModel(
+        id: 'claim-rev-1',
+        reportId: 'rep-detail-1',
+        claimantId: 'u-claim-1',
+        proofDescription: 'Ada foto KTM atas nama Andi di dalam dompet.',
+        status: 'pending',
+        createdAt: created,
+        updatedAt: created,
+        claimant: const UserProfile(
+          id: 'u-claim-1',
+          fullName: 'Andi Saputra',
+          nim: '12210999',
+          email: 'andi@bsi.ac.id',
+        ),
+      );
+
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
             reportDetailProvider('rep-detail-1').overrideWith((ref) async => report),
             reportUpdatesProvider('rep-detail-1').overrideWith((ref) async => []),
+            pendingClaimsQueueProvider
+                .overrideWith((ref) async => [mockPendingClaim]),
           ],
           child: MaterialApp(
             theme: AppTheme.lightTheme,
@@ -1294,6 +1314,13 @@ void main() {
       expect(find.textContaining('09:45 WIB'), findsOneWidget);
       expect(find.textContaining('10:15 WIB'), findsOneWidget);
       expect(find.text('Kategori: Dokumen & Kartu'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Tinjau & Verifikasi Klaim'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Pengajuan Klaim Masuk (1)'), findsOneWidget);
+      expect(find.text('Tinjau & Verifikasi Klaim'), findsOneWidget);
     });
   });
 
@@ -1615,6 +1642,102 @@ void main() {
           isFalse);
       expect(LocalNotificationService.tryAcquireDedupKey('rep-99_completed'),
           isTrue);
+    });
+
+    testWidgets(
+        'ClaimDetailScreen Kembali button navigates safely when stack cannot pop',
+        (tester) async {
+      final claim = ClaimModel(
+        id: 'claim-nav-1',
+        reportId: 'rep-1',
+        claimantId: 'u-1',
+        proofDescription: 'Ada stiker kucing di dalam dompet',
+        status: 'pending',
+        createdAt: DateTime(2026, 12, 21, 9, 18),
+        updatedAt: DateTime(2026, 12, 21, 9, 18),
+      );
+
+      final testRouter = GoRouter(
+        initialLocation: '/claim-detail/claim-nav-1',
+        routes: [
+          GoRoute(
+            path: '/claim-detail/:id',
+            builder: (context, state) => ClaimDetailScreen(
+              claimId: state.pathParameters['id']!,
+            ),
+          ),
+          GoRoute(
+            path: '/my-reports',
+            builder: (context, state) => const Scaffold(
+              body: Center(child: Text('Halaman Laporan Saya')),
+            ),
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            claimDetailProvider('claim-nav-1').overrideWith((ref) async => claim),
+          ],
+          child: MaterialApp.router(
+            theme: AppTheme.lightTheme,
+            routerConfig: testRouter,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Detail Status Klaim'), findsOneWidget);
+      expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('Kembali'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Kembali'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Halaman Laporan Saya'), findsOneWidget);
+    });
+
+    testWidgets(
+        'LeaderboardScreen limits display to Top 10 sorted by returnedCount descending',
+        (tester) async {
+      final entries = List.generate(
+        12,
+        (i) => LeaderboardEntryModel(
+          rank: i + 1,
+          userId: 'u-${i + 1}',
+          fullName: 'Mahasiswa ${i + 1}',
+          returnedCount: i + 1, // Mahasiswa 12 has most (12)
+          points: (12 - i) * 10,
+        ),
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            leaderboardListProvider.overrideWith((ref) async => entries),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: const LeaderboardScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Mahasiswa 12'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('4 - 10'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('4 - 10'), findsOneWidget);
+      expect(find.text('Mahasiswa 1'), findsNothing);
+      expect(find.text('Mahasiswa 2'), findsNothing);
     });
   });
 }

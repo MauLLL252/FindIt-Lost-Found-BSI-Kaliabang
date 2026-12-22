@@ -1285,7 +1285,7 @@ class _PosClaimQueueCard extends StatelessWidget {
               Expanded(
                 child: ElevatedButton.icon(
                   icon: const Icon(Icons.verified_user_outlined, size: 16),
-                  label: const Text('SERAHKAN BARANG'),
+                  label: const Text('REVIEW & VERIFIKASI'),
                   onPressed: onHandover,
                 ),
               ),

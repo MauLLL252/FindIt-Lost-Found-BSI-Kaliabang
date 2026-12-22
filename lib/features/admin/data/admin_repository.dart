@@ -50,11 +50,7 @@ class AdminRepository {
             .select('id')
             .eq('status', 'active')
             .timeout(timeout),
-        _client
-            .from('claims')
-            .select('id')
-            .eq('status', 'pending')
-            .timeout(timeout),
+        fetchPendingClaims().timeout(timeout).catchError((_) => <ClaimModel>[]),
         _client
             .from('reward_redemptions')
             .select('id')
@@ -463,6 +459,37 @@ class AdminRepository {
     }
   }
 
+  /// Menutup seluruh pengajuan klaim 'pending' lainnya pada laporan yang sama
+  /// setelah pemilik sah terverifikasi atau barang berhasil diserahterimakan.
+  Future<void> _closeOtherPendingClaims({
+    required String reportId,
+    String? excludeClaimId,
+  }) async {
+    try {
+      final adminUser = _client.auth.currentUser;
+      final now = DateTime.now().toUtc().toIso8601String();
+      var query = _client
+          .from('claims')
+          .update({
+            'status': 'rejected',
+            'admin_note':
+                'Barang telah berhasil diverifikasi dan dikembalikan kepada pemilik sah.',
+            'reviewed_by': ?adminUser?.id,
+            'reviewed_at': now,
+            'updated_at': now,
+          })
+          .eq('report_id', reportId)
+          .eq('status', 'pending');
+
+      if (excludeClaimId != null && excludeClaimId.isNotEmpty) {
+        query = query.neq('id', excludeClaimId);
+      }
+      await query;
+    } catch (_) {
+      // Aman jika sudah ditutup oleh trigger/RPC di server
+    }
+  }
+
   /// Serah Terima Langsung (Walk-In) tanpa perlu pengajuan klaim mahasiswa
   Future<void> walkinHandover({
     required String reportId,
@@ -478,6 +505,7 @@ class AdminRepository {
           'p_recipient_nim': recipientNim?.trim(),
           'p_note': note?.trim(),
         }).timeout(const Duration(seconds: 6));
+        await _closeOtherPendingClaims(reportId: reportId);
         return;
       } catch (_) {
         // Fallback ke direct PostgREST jika RPC belum ter-apply
@@ -566,7 +594,10 @@ class AdminRepository {
         'changed_by': adminUser.id,
       });
 
-      // 4. Beri +20 poin jika barang temuan dari mahasiswa
+      // 4. Tutup pengajuan klaim pending lainnya untuk barang ini
+      await _closeOtherPendingClaims(reportId: reportId);
+
+      // 5. Beri +20 poin jika barang temuan dari mahasiswa
       if (reportType == 'found' && finderId != adminUser.id) {
         try {
           await _client.from('point_transactions').insert({
@@ -794,21 +825,44 @@ class AdminRepository {
     }
   }
 
-  /// Mengambil antrean klaim yang berstatus 'pending'
+  /// Mengambil antrean klaim yang berstatus 'pending' (selama laporan belum selesai
+  /// dan belum ada klaim lain pada laporan tersebut yang disetujui/diselesaikan)
   Future<List<ClaimModel>> fetchPendingClaims() async {
     try {
-      final response = await _client
-          .from('claims')
-          .select(
-            '*, reports(*, categories(*), report_images(*)), claimant:profiles!claims_claimant_id_fkey(*)',
-          )
-          .eq('status', 'pending')
-          .order('created_at', ascending: false)
-          .timeout(const Duration(seconds: 12));
+      final results = await Future.wait([
+        _client
+            .from('claims')
+            .select(
+              '*, reports(*, categories(*), report_images(*)), claimant:profiles!claims_claimant_id_fkey(*)',
+            )
+            .eq('status', 'pending')
+            .order('created_at', ascending: false)
+            .timeout(const Duration(seconds: 12)),
+        _client
+            .from('claims')
+            .select('report_id')
+            .inFilter('status', ['approved', 'completed'])
+            .timeout(const Duration(seconds: 8))
+            .catchError((_) => <Map<String, dynamic>>[]),
+      ]);
 
-      return (response as List)
+      final response = results[0] as List;
+      final resolvedRows = results[1] as List;
+      final resolvedReportIds = resolvedRows
+          .map((row) => row['report_id']?.toString())
+          .whereType<String>()
+          .toSet();
+
+      return response
           .map((item) => ClaimModel.fromJson(item as Map<String, dynamic>))
-          .toList();
+          .where((c) {
+        if (resolvedReportIds.contains(c.reportId)) return false;
+        final reportStatus = c.report?.status.toLowerCase();
+        if (reportStatus == null) return true;
+        return reportStatus != 'completed' &&
+            reportStatus != 'closed' &&
+            reportStatus != 'rejected';
+      }).toList();
     } on PostgrestException catch (e) {
       throw AppException(
         message: 'Gagal memuat antrean klaim: ${e.message}',
@@ -861,6 +915,20 @@ class AdminRepository {
           'p_new_status': newStatus,
           'p_admin_note': ?adminNote,
         }).timeout(const Duration(seconds: 6));
+        if (approve) {
+          final claimRow = await _client
+              .from('claims')
+              .select('report_id')
+              .eq('id', claimId)
+              .maybeSingle();
+          final reportId = claimRow?['report_id'] as String?;
+          if (reportId != null) {
+            await _closeOtherPendingClaims(
+              reportId: reportId,
+              excludeClaimId: claimId,
+            );
+          }
+        }
         return;
       } catch (_) {
         // Fallback
@@ -890,12 +958,17 @@ class AdminRepository {
         'updated_at': now,
       }).eq('id', claimId);
 
-      // Jika disetujui, update status laporan menjadi matched
+      // Jika disetujui, update status laporan menjadi matched & tutup klaim pending lainnya
       if (approve) {
         await _client.from('reports').update({
           'status': 'matched',
           'updated_at': now,
         }).eq('id', reportId);
+
+        await _closeOtherPendingClaims(
+          reportId: reportId,
+          excludeClaimId: claimId,
+        );
 
         await _client.from('report_updates').insert({
           'report_id': reportId,
@@ -932,8 +1005,10 @@ class AdminRepository {
         }).timeout(const Duration(seconds: 6));
         // Best-effort kosongkan tag loker di admin_note / locker_code jika RPC versi lama
         if (rpcRes is Map && rpcRes['report_id'] is String) {
+          final rid = rpcRes['report_id'] as String;
+          await _closeOtherPendingClaims(reportId: rid, excludeClaimId: claimId);
           try {
-            await releaseLocker(reportId: rpcRes['report_id'] as String);
+            await releaseLocker(reportId: rid);
           } catch (_) {}
         }
         return;
@@ -985,11 +1060,16 @@ class AdminRepository {
         // Handle duplicate record safely
       }
 
-      // 2. Update claim & report status to completed + kosongkan loker
+      // 2. Update claim & report status to completed + kosongkan loker & tutup klaim lain
       await _client.from('claims').update({
         'status': 'completed',
         'updated_at': now,
       }).eq('id', claimId);
+
+      await _closeOtherPendingClaims(
+        reportId: reportId,
+        excludeClaimId: claimId,
+      );
 
       try {
         await _client.from('reports').update({

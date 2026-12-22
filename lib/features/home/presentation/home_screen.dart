@@ -30,6 +30,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget build(BuildContext context) {
     final recentReportsAsync = ref.watch(publicReportsProvider);
     final unreadCount = ref.watch(unreadNotificationCountProvider);
+    final userProfile = ref.watch(currentUserProfileProvider).asData?.value;
     final caseHistoryAsync = ref.watch(caseHistoryReportsProvider);
     final categoriesAsync = ref.watch(categoriesProvider);
 
@@ -168,11 +169,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ],
                 ),
-                child: const Icon(
-                  Icons.person_outline_rounded,
-                  size: 18,
-                  color: Colors.white,
-                ),
+                clipBehavior: Clip.antiAlias,
+                child: (userProfile?.avatarUrl != null &&
+                        userProfile!.avatarUrl!.isNotEmpty)
+                    ? Image.network(
+                        userProfile.avatarUrl!,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => const Icon(
+                          Icons.person_outline_rounded,
+                          size: 18,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Icon(
+                        Icons.person_outline_rounded,
+                        size: 18,
+                        color: Colors.white,
+                      ),
               ),
             ),
           ),

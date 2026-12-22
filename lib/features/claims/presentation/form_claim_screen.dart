@@ -152,7 +152,7 @@ class _FormClaimScreenState extends ConsumerState<FormClaimScreen> {
               label: 'Lihat Status Klaim',
               onPressed: () {
                 Navigator.of(ctx).pop();
-                context.go('/claim-detail/$claimId');
+                context.pushReplacement('/claim-detail/$claimId');
               },
             ),
           ],

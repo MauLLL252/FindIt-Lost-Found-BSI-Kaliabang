@@ -8,6 +8,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../../core/widgets/neo_grid_background.dart';
 import '../../../core/widgets/status_chip.dart';
+import '../../claims/domain/claim_model.dart';
 import '../../reports/domain/report_model.dart';
 import '../../reports/presentation/report_providers.dart';
 import '../../reports/presentation/widgets/report_network_image.dart';
@@ -303,6 +304,11 @@ class _AdminReportDetailScreenState
   @override
   Widget build(BuildContext context) {
     final reportAsync = ref.watch(reportDetailProvider(widget.reportId));
+    final pendingClaims =
+        ref.watch(pendingClaimsQueueProvider).asData?.value ?? [];
+    final claimsForReport = pendingClaims
+        .where((c) => c.reportId == widget.reportId)
+        .toList();
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -546,6 +552,13 @@ class _AdminReportDetailScreenState
                           (report.secretNote != null &&
                               report.secretNote!.trim().isNotEmpty)) ...[
                         _buildAdminPosInfoCard(report),
+                        const SizedBox(height: 16),
+                      ],
+
+                      // Daftar Pengajuan Klaim Pending pada Laporan Ini
+                      if (claimsForReport.isNotEmpty) ...[
+                        _buildPendingClaimsReviewSection(
+                            context, claimsForReport),
                         const SizedBox(height: 16),
                       ],
 
@@ -832,6 +845,126 @@ class _AdminReportDetailScreenState
           );
         },
       ),
+      ),
+    );
+  }
+
+  Widget _buildPendingClaimsReviewSection(
+    BuildContext context,
+    List<ClaimModel> claims,
+  ) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: AppColors.neoBox(
+        color: AppColors.accentYellowLight,
+        radius: 16,
+        borderWidth: 2,
+        shadowOffset: const Offset(3, 3),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.verified_user_outlined,
+                size: 18,
+                color: AppColors.neoBorder,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Pengajuan Klaim Masuk (${claims.length})',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.neoBorder,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Tinjau bukti rahasia yang diajukan mahasiswa sebelum menyetujui atau menolak kepemilikan barang.',
+            style: TextStyle(
+              fontSize: 11.5,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          for (int i = 0; i < claims.length; i++) ...[
+            if (i > 0) const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: AppColors.neoBox(
+                color: AppColors.surface,
+                radius: 12,
+                borderWidth: 1.8,
+                shadowOffset: const Offset(2, 2),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          claims[i].claimant?.fullName ?? 'Mahasiswa',
+                          style: const TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w900,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        DateFormatter.timeAgo(claims[i].createdAt),
+                        style: const TextStyle(
+                          fontSize: 10.5,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (claims[i].claimant?.nim != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      'NIM: ${claims[i].claimant!.nim}',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 6),
+                  Text(
+                    '"${claims[i].proofDescription}"',
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontStyle: FontStyle.italic,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      icon: const Icon(Icons.rate_review_outlined, size: 16),
+                      label: const Text('Tinjau & Verifikasi Klaim'),
+                      onPressed: () =>
+                          context.push('/admin/claims/${claims[i].id}'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
